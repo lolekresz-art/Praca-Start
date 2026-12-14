@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRACA START</title>
+<style>
+:root{--bg:#10131d;--panel:#191e2b;--line:#30394d;--text:#f4f6fb;--muted:#a0abc0;--accent:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;position:fixed;inset:0 auto 0 0;background:#141925;padding:25px 16px;border-right:1px solid var(--line)}
+.logo{font-size:23px;font-weight:bold;margin-bottom:8px}.logo span{color:var(--accent)}
+.tagline{font-size:12px;color:var(--muted);margin-bottom:35px}
+.nav button{display:block;width:100%;padding:13px;text-align:left;border:0;border-radius:9px;background:none;color:var(--muted);margin:4px 0}
+.nav button.active,.nav button:hover{background:#29243d;color:white}
+.main{margin-left:230px;width:calc(100% - 230px);padding:30px 5%;max-width:1500px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:34px;margin:8px 0}h2{font-size:23px;margin:0 0 10px}h3{font-size:16px}
+p{color:var(--muted);line-height:1.6}
+.page{display:none}.page.active{display:block}
+.hero{padding:30px;border:1px solid #45405d;border-radius:17px;background:linear-gradient(115deg,#28213e,#20283a,#183c40)}
+.hero h2{font-size:28px;max-width:550px}
+.btn{background:var(--accent);color:#171222;border:0;border-radius:9px;padding:11px 16px;font-weight:bold}
+.btn.secondary{background:#252d3e;color:white;border:1px solid var(--line)}
+.btn.danger{background:#48252d;color:#ffb5bd}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.card,.job,.application,.question{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.stat{font-size:28px;font-weight:bold;margin:10px 0}
+.muted{color:var(--muted)}.small{font-size:12px}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick{background:var(--panel);border:1px solid var(--line);border-radius:12px;color:white;text-align:left;padding:17px}
+.quick:hover,.job:hover{border-color:var(--accent)}
+.notice{background:#302a1e;border:1px solid #62512e;color:#f4d99f;padding:13px;border-radius:9px;font-size:12px;line-height:1.5;margin:18px 0}
+.searchbar{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px;margin:20px 0}
+.field{width:100%;background:#111722;color:white;border:1px solid var(--line);border-radius:8px;padding:12px}
+.joblist,.applicationlist{display:grid;gap:12px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.pill{font-size:11px;background:#29243d;color:#d5c7ff;padding:6px 9px;border-radius:20px}
+.jobtop{display:flex;justify-content:space-between;gap:10px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.group{margin:12px 0}.group label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.application{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:center}
+.status{background:#29243d;color:#d9caff;border:0;padding:9px;border-radius:7px}
+.cvpreview{background:white;color:#222;padding:25px;border-radius:8px;min-height:300px}
+.cvpreview p{color:#444}.cvpreview h2,.cvpreview h3{color:#222}
+.answer{display:none;background:#29243d;color:#d5c7ff;padding:12px;border-radius:8px;margin-top:10px}
+.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:10px}
+.mobile{display:none}
+@media(max-width:850px){.sidebar{width:190px}.main{margin-left:190px;width:calc(100% - 190px);padding:22px}.searchbar{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sidebar{display:none}.main{margin:0;width:100%;padding:18px 14px 85px}h1{font-size:27px}.grid{grid-template-columns:1fr 1fr}.quickgrid{grid-template-columns:1fr}.searchbar,.formgrid{grid-template-columns:1fr}.application{grid-template-columns:1fr 1fr}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:#171d2a;border-top:1px solid var(--line);justify-content:space-around;padding:9px 2px;z-index:5}.mobile button{background:none;border:0;color:white;font-size:11px}.mobile span{display:block;font-size:18px;margin-bottom:4px}}
+@media print{body{background:white;color:black}.sidebar,header,.mobile,.no-print{display:none!important}.main{margin:0;width:100%;padding:0}.page{display:none!important}#cv.page{display:block!important}.cvpreview{border:0}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">PRACA<span>START</span></div>
+ <div class="tagline">Twoja droga do pierwszej pracy.</div>
+ <nav class="nav">
+  <button class="active" data-page="home">⌂ Pulpit</button>
+  <button data-page="jobs">⌕ Oferty pracy</button>
+  <button data-page="applications">▤ Moje aplikacje</button>
+  <button data-page="cv">▧ Kreator CV</button>
+  <button data-page="interview">✦ Rozmowa kwalifikacyjna</button>
+ </nav>
+ <p class="small">PRACA START · Wersja demonstracyjna</p>
+</aside>
+<main class="main">
+<header><div><div class="eyebrow">Twoja kariera zaczyna się tutaj</div><h1 id="pageTitle">Cześć! 👋</h1></div><b>PS</b></header>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="eyebrow">Nie masz doświadczenia? To żaden problem.</div>
+  <h2>Twoja pierwsza praca może być początkiem czegoś wielkiego.</h2>
+  <p>Znajdź oferty, przygotuj CV i kontroluj swoje aplikacje w jednym miejscu.</p>
+  <button class="btn" onclick="showPage('jobs')">Znajdź pierwszą pracę →</button>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="muted small">Zapisane aplikacje</div><div class="stat" id="statApps">0</div></div>
+  <div class="card"><div class="muted small">Rozmowy</div><div class="stat" id="statInterviews">0</div></div>
+  <div class="card"><div class="muted small">Postęp CV</div><div class="stat" id="statCV">0%</div></div>
+ </div>
+ <h2>Co chcesz dzisiaj zrobić?</h2>
+ <div class="quickgrid">
+  <button class="quick" onclick="showPage('jobs')">🔎 <b>Przeglądaj oferty</b><p>Szukaj pracy dla początkujących.</p></button>
+  <button class="quick" onclick="showPage('cv')">📄 <b>Stwórz CV</b><p>Przygotuj dokument do wysłania.</p></button>
+  <button class="quick" onclick="showPage('applications')">📋 <b>Śledź aplikacje</b><p>Kontroluj swoje zgłoszenia.</p></button>
+  <button class="quick" onclick="showPage('interview')">🎯 <b>Przećwicz rozmowę</b><p>Przygotuj się do rekrutacji.</p></button>
+ </div>
+ <div class="notice">Nie masz doświadczenia? Możesz opisać w CV swoją edukację, projekty, kursy, języki i umiejętności.</div>
+</section>
+
+<section class="page" id="jobs">
+ <div class="eyebrow">Znajdź coś dla siebie</div><h2>Oferty pracy</h2>
+ <p>Przykładowe stanowiska dla osób rozpoczynających karierę.</p>
+ <div class="notice">To są oferty demonstracyjne, a nie aktualne ogłoszenia pracodawców. Przed aplikowaniem sprawdź prawdziwą ofertę.</div>
+ <div class="searchbar">
+  <input class="field" id="jobSearch" placeholder="Szukaj stanowiska..." oninput="renderJobs()">
+  <select class="field" id="jobType" onchange="renderJobs()"><option value="">Wszystkie rodzaje</option><option>Pełny etat</option><option>Część etatu</option><option>Staż</option></select>
+  <select class="field" id="jobPlace" onchange="renderJobs()"><option value="">Wszystkie miejsca</option><option>Warszawa</option><option>Zdalnie</option><option>Hybrydowo</option></select>
+  <button class="btn" onclick="renderJobs()">Szukaj</button>
+ </div>
+ <div class="joblist" id="jobList"></div>
+</section>
+
+<section class="page" id="applications">
+ <div class="eyebrow">Kontroluj swoje postępy</div><h2>Moje aplikacje</h2>
+ <p>Dodawaj zgłoszenia i aktualizuj ich status.</p>
+ <div class="card">
+  <h3>Dodaj aplikację</h3>
+  <div class="formgrid">
+   <div class="group"><label for="appCompany">Firma</label><input class="field" id="appCompany" placeholder="Nazwa firmy"></div>
+   <div class="group"><label for="appPosition">Stanowisko</label><input class="field" id="appPosition" placeholder="Stanowisko"></div>
+  </div>
+  <button class="btn" onclick="addApplication()">Dodaj zgłoszenie</button>
+ </div>
+ <div class="applicationlist" id="applicationList" style="margin-top:15px"></div>
+</section>
+
+<section class="page" id="cv">
+ <div class="eyebrow">Zrób dobre pierwsze wrażenie</div><h2>Kreator CV</h2>
+ <p>Wpisz swoje dane. Podgląd dokumentu będzie aktualizowany automatycznie.</p>
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="card">
+   <div class="group"><label for="cvName">Imię i nazwisko</label><input class="field cvinput" id="cvName" placeholder="Jan Kowalski"></div>
+   <div class="group"><label for="cvEmail">E-mail</label><input class="field cvinput" id="cvEmail" placeholder="jan@email.com"></div>
+   <div class="group"><label for="cvPhone">Telefon</label><input class="field cvinput" id="cvPhone" placeholder="123 456 789"></div>
+   <div class="group"><label for="cvCity">Miejscowość</label><input class="field cvinput" id="cvCity" placeholder="Warszawa"></div>
+   <div class="group"><label for="cvAbout">O mnie</label><textarea class="field cvinput" id="cvAbout" placeholder="Napisz kilka zdań o sobie."></textarea></div>
+   <div class="group"><label for="cvEducation">Wykształcenie</label><textarea class="field cvinput" id="cvEducation" placeholder="Szkoła, kierunek, lata nauki"></textarea></div>
+   <div class="group"><label for="cvSkills">Umiejętności</label><textarea class="field cvinput" id="cvSkills" placeholder="Np. komunikatywność, Excel, język angielski"></textarea></div>
+   <div class="group"><label for="cvExperience">Doświadczenie i projekty</label><textarea class="field cvinput" id="cvExperience" placeholder="Projekty, wolontariat lub aktywności"></textarea></div>
+   <button class="btn no-print" onclick="window.print()">Drukuj / Zapisz jako PDF</button>
+  </div>
+  <div class="cvpreview">
+   <h2 id="previewName">Twoje imię i nazwisko</h2>
+   <p id="previewContact">E-mail · Telefon · Miejscowość</p><hr>
+   <h3>O mnie</h3><p id="previewAbout">Tutaj pojawi się Twój opis.</p>
+   <h3>Wykształcenie</h3><p id="previewEducation">Uzupełnij wykształcenie.</p>
+   <h3>Umiejętności</h3><p id="previewSkills">Uzupełnij umiejętności.</p>
+   <h3>Doświadczenie i projekty</h3><p id="previewExperience">Dodaj swoje projekty.</p>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="interview">
+ <div class="eyebrow">Przygotuj się i nabierz pewności</div><h2>Rozmowa kwalifikacyjna</h2>
+ <p>Kliknij pytanie, aby zobaczyć wskazówkę do odpowiedzi.</p>
+ <div id="questions"></div>
+</section>
+</main>
+</div>
+
+<nav class="mobile">
+ <button onclick="showPage('home')"><span>⌂</span>Pulpit</button>
+ <button onclick="showPage('jobs')"><span>⌕</span>Oferty</button>
+ <button onclick="showPage('applications')"><span>▤</span>Aplikacje</button>
+ <button onclick="showPage('cv')"><span>▧</span>CV</button>
+ <button onclick="showPage('interview')"><span>✦</span>Rozmowa</button>
+</nav>
+
+<script>
+const jobs=[
+{id:1,title:"Młodszy pracownik biurowy",company:"Przykładowa firma",place:"Warszawa",type:"Pełny etat",mode:"Stacjonarnie",desc:"Wsparcie administracyjne i organizacja pracy biura."},
+{id:2,title:"Asystent sklepu internetowego",company:"Demo E-commerce",place:"Zdalnie",type:"Pełny etat",mode:"Zdalnie",desc:"Obsługa zamówień i aktualizacja produktów."},
+{id:3,title:"Młodszy doradca klienta",company:"Przykładowa firma",place:"Warszawa",type:"Część etatu",mode:"Stacjonarnie",desc:"Pomoc klientom i wsparcie zespołu."},
+{id:4,title:"Stażysta w marketingu",company:"Demo Marketing",place:"Hybrydowo",type:"Staż",mode:"Hybrydowo",desc:"Pomoc przy treściach i kampaniach promocyjnych."},
+{id:5,title:"Pomocnik magazynowy",company:"Demo Logistics",place:"Warszawa",type:"Pełny etat",mode:"Stacjonarnie",desc:"Przyjmowanie dostaw i kompletowanie zamówień."},
+{id:6,title:"Asystent social media",company:"Demo Creative",place:"Zdalnie",type:"Część etatu",mode:"Zdalnie",desc:"Wsparcie publikacji i przygotowywanie pomysłów."}
+];
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
+function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+let applications=read("ps_apps",[]);
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ const titles={home:"Cześć! 👋",jobs:"Oferty pracy",applications:"Moje aplikacje",cv:"Kreator CV",interview:"Rozmowa kwalifikacyjna"};
+ document.getElementById("pageTitle").textContent=titles[id];
+ window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function safe(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderJobs(){
+ const q=document.getElementById("jobSearch").value.toLowerCase();
+ const type=document.getElementById("jobType").value;
+ const place=document.getElementById("jobPlace").value;
+ const filtered=jobs.filter(j=>(j.title+" "+j.company+" "+j.desc).toLowerCase().includes(q)&&(!type||j.type===type)&&(!place||j.place===place));
+ const root=document.getElementById("jobList");
+ if(!filtered.length){root.innerHTML='<div class="empty">Nie znaleziono ofert. Zmień filtry.</div>';return}
+ root.innerHTML=filtered.map(j=>`
+ <article class="job">
+  <div class="jobtop"><div><h3>${safe(j.title)}</h3><div class="muted small">${safe(j.company)}</div></div><span class="pill">DEMO</span></div>
+  <div class="pills"><span class="pill">${j.place}</span><span class="pill">${j.type}</span><span class="pill">${j.mode}</span></div>
+  <p>${safe(j.desc)}</p>
+  <button class="btn" onclick="applyToJob(${j.id})">Dodaj do aplikacji</button>
+ </article>`).join("");
+}
+function applyToJob(id){
+ const j=jobs.find(x=>x.id===id);
+ if(applications.some(a=>a.jobId===id)){alert("Ta oferta jest już na Twojej liście.");return}
+ applications.push({id:Date.now(),jobId:id,company:j.company,position:j.title,status:"Wysłano",date:new Date().toLocaleDateString("pl-PL")});
+ save("ps_apps",applications);renderApplications();updateStats();alert("Dodano aplikację.");
+}
+function addApplication(){
+ const company=document.getElementById("appCompany").value.trim();
+ const position=document.getElementById("appPosition").value.trim();
+ if(!company||!position){alert("Wpisz firmę i stanowisko.");return}
+ applications.push({id:Date.now(),company,position,status:"Do wysłania",date:new Date().toLocaleDateString("pl-PL")});
+ save("ps_apps",applications);
+ document.getElementById("appCompany").value="";
+ document.getElementById("appPosition").value="";
+ renderApplications();updateStats();
+}
+function renderApplications(){
+ const root=document.getElementById("applicationList");
+ if(!applications.length){root.innerHTML='<div class="empty">Nie masz jeszcze aplikacji. Dodaj pierwszą powyżej.</div>';return}
+ root.innerHTML=applications.map(a=>`
+ <div class="application">
+  <div><b>${safe(a.position)}</b><div class="small muted">${safe(a.company)}</div></div>
+  <div class="small muted">${a.date}</div>
+  <select class="status" onchange="changeStatus(${a.id},this.value)">
+   ${["Do wysłania","Wysłano","Rozmowa","Odrzucono","Zatrudniono"].map(s=>`<option ${a.status===s?"selected":""}>${s}</option>`).join("")}
+  </select>
+  <button class="btn danger" onclick="deleteApplication(${a.id})">Usuń</button>
+ </div>`).join("");
+}
+function changeStatus(id,status){applications=applications.map(a=>a.id===id?{...a,status}:a);save("ps_apps",applications);updateStats()}
+function deleteApplication(id){
+ if(!confirm("Usunąć zgłoszenie?"))return;
+ applications=applications.filter(a=>a.id!==id);save("ps_apps",applications);renderApplications();updateStats();
+}
+const cvFields=["cvName","cvEmail","cvPhone","cvCity","cvAbout","cvEducation","cvSkills","cvExperience"];
+function updateCV(){
+ const val=id=>document.getElementById(id).value.trim();
+ document.getElementById("previewName").textContent=val("cvName")||"Twoje imię i nazwisko";
+ document.getElementById("previewContact").textContent=[val("cvEmail"),val("cvPhone"),val("cvCity")].filter(Boolean).join(" · ")||"E-mail · Telefon · Miejscowość";
+ [["cvAbout","previewAbout","Tutaj pojawi się Twój opis."],["cvEducation","previewEducation","Uzupełnij wykształcenie."],["cvSkills","previewSkills","Uzupełnij umiejętności."],["cvExperience","previewExperience","Dodaj swoje projekty."]].forEach(([a,b,f])=>document.getElementById(b).textContent=val(a)||f);
+ save("ps_cv",Object.fromEntries(cvFields.map(id=>[id,val(id)])));updateStats();
+}
+function loadCV(){const data=read("ps_cv",{});cvFields.forEach(id=>{if(data[id])document.getElementById(id).value=data[id]});updateCV()}
+document.querySelectorAll(".cvinput").forEach(el=>el.addEventListener("input",updateCV));
+const questions=[
+["Opowiedz coś o sobie.","Przedstaw krótko swoją edukację, zainteresowania i mocne strony."],
+["Dlaczego chcesz pracować właśnie u nas?","Pokaż, że wiesz, czym zajmuje się firma i co zainteresowało Cię w stanowisku."],
+["Jakie są Twoje mocne strony?","Podaj dwie lub trzy cechy i poprzyj je przykładami."],
+["Jak radzisz sobie ze stresem?","Opisz sytuację, w której zachowałeś spokój i uporządkowałeś zadania."],
+["Dlaczego mamy wybrać właśnie Ciebie?","Podkreśl zaangażowanie, odpowiedzialność i chęć nauki."],
+["Czy masz jakieś pytania do nas?","Zapytaj o typowy dzień pracy, wdrożenie i kolejne etapy rekrutacji."]
+];
+document.getElementById("questions").innerHTML=questions.map((q,i)=>`
+ <div class="question"><h3>${i+1}. ${q[0]}</h3>
+ <button class="btn secondary" onclick="toggleAnswer(${i})">Pokaż wskazówkę</button>
+ <div class="answer" id="answer${i}">${q[1]}</div></div>`).join("");
+function toggleAnswer(i){const el=document.getElementById("answer"+i);el.style.display=el.style.display==="block"?"none":"block"}
+function updateStats(){
+ document.getElementById("statApps").textContent=applications.length;
+ document.getElementById("statInterviews").textContent=applications.filter(a=>a.status==="Rozmowa").length;
+ const data=read("ps_cv",{});
+ const count=cvFields.filter(id=>data[id]&&data[id].trim()).length;
+ document.getElementById("statCV").textContent=Math.round(count/cvFields.length*100)+"%";
+}
+renderJobs();renderApplications();loadCV();updateStats();
+</script>
+</body>
+</html>
